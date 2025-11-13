@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  video-generator:
+    build: ./core
+    container_name: video_generator
+    volumes:
+      - ./input:/app/input
+      - ./output:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Single-run mode - container exits after processing
